@@ -3583,6 +3583,17 @@
 		)
 		(uuid "04fd1c27-235c-477e-99f8-7b65397bacea")
 	)
+	(text "TODO: \nadd inline 0ohms \non spi lines"
+		(exclude_from_sim no)
+		(at 324.612 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 0 20 1)
+			)
+		)
+		(uuid "35b386e3-9bb8-4408-bc97-8ad536e3d5c1")
+	)
 	(text "Port 0\nEEPROM + I2C"
 		(exclude_from_sim no)
 		(at 309.372 21.59 0)
