@@ -8050,6 +8050,17 @@
 		)
 		(uuid "28295651-3d16-468e-a992-2788669dba7d")
 	)
+	(hierarchical_label "rROW2"
+		(shape output)
+		(at 359.41 138.43 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2f539db7-a493-4e08-b56b-2243ab789a27")
+	)
 	(hierarchical_label "rFAULT"
 		(shape input)
 		(at 341.63 187.96 180)
@@ -8071,6 +8082,17 @@
 			(justify right)
 		)
 		(uuid "4649f299-fea0-40b0-88ee-95cf5f057d8a")
+	)
+	(hierarchical_label "rROW3"
+		(shape output)
+		(at 359.41 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "479549ed-5124-448f-9e08-252001a02ed1")
 	)
 	(hierarchical_label "rCOL5"
 		(shape input)
@@ -8104,17 +8126,6 @@
 			(justify right)
 		)
 		(uuid "4f8b7f2e-316d-4fa8-9f14-0e9025f19374")
-	)
-	(hierarchical_label "rROW2"
-		(shape output)
-		(at 359.41 135.89 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5345cc1b-6600-4187-a88d-00a1b618f34d")
 	)
 	(hierarchical_label "SCK"
 		(shape output)
@@ -8171,28 +8182,6 @@
 		)
 		(uuid "5bb9400f-991e-4c00-b7b2-1957c2e78149")
 	)
-	(hierarchical_label "rROW3"
-		(shape output)
-		(at 359.41 138.43 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "622f306d-95e7-4217-a01c-41de3271f18f")
-	)
-	(hierarchical_label "rROW4"
-		(shape output)
-		(at 359.41 140.97 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "696527cb-f39b-45ed-aac6-9a7f0a0b0c6d")
-	)
 	(hierarchical_label "FAULT"
 		(shape input)
 		(at 252.73 187.96 180)
@@ -8214,6 +8203,17 @@
 			(justify right)
 		)
 		(uuid "72239677-a8c1-4dea-a266-f552d7843451")
+	)
+	(hierarchical_label "rROW4"
+		(shape output)
+		(at 359.41 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7273753b-f910-492b-b296-90a1e6ca3e42")
 	)
 	(hierarchical_label "ROW4"
 		(shape output)
@@ -8402,17 +8402,6 @@
 		)
 		(uuid "d4acd814-b080-4436-bced-3da0f3742eba")
 	)
-	(hierarchical_label "rROW1"
-		(shape output)
-		(at 359.41 133.35 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d7c93764-f39f-4a07-9f1c-52b5eda553e7")
-	)
 	(hierarchical_label "rCOL4"
 		(shape input)
 		(at 359.41 123.19 180)
@@ -8467,6 +8456,17 @@
 			(justify right)
 		)
 		(uuid "f5df0e98-1714-4c22-91a2-d6e6281cbcfd")
+	)
+	(hierarchical_label "rROW1"
+		(shape output)
+		(at 359.41 140.97 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f9ac314b-6a7c-4a71-b76b-927a8d9f590d")
 	)
 	(symbol
 		(lib_id "Alidade:R")
