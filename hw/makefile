@@ -43,11 +43,11 @@ OUTPUTS_3D := \
 	$(STEP) \
 	$(CUTTER_RIGHT) \
 	$(CUTTER_LEFT) \
-	$(STEP_LEFT) \
-	$(STEP_RIGHT) \
-	$(GLB) \
-	$(GLB_LEFT) \
-	$(GLB_RIGHT) \
+	#$(STEP_LEFT) \
+	#$(STEP_RIGHT) \
+	#$(GLB) \
+	#$(GLB_LEFT) \
+	#$(GLB_RIGHT) \
 
 OUTPUTS := \
 	   $(OUTPUTS_SCH) \
