@@ -1,5 +1,5 @@
-{ 
-  python3Packages 
+{
+  python3Packages,
 }:
 python3Packages.buildPythonPackage {
   pname = "mkdocs-fetch-files";

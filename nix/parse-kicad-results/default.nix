@@ -1,5 +1,5 @@
-{ 
-  python3Packages 
+{
+  python3Packages,
 }:
 let
   pyprojectToml = builtins.fromTOML (builtins.readFile ./pyproject.toml);

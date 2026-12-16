@@ -1,6 +1,6 @@
 {
   buildNpmPackage,
-  fetchFromGitHub
+  fetchFromGitHub,
 }:
 buildNpmPackage rec {
   name = "kicanvas";

@@ -10,7 +10,8 @@ stdenvNoCC.mkDerivation {
   buildInputs = [
     ocamlPackages.sexp
     freecad
-  ] ++ (with python3Packages; [
+  ]
+  ++ (with python3Packages; [
     kicad
     click
     sexpdata
