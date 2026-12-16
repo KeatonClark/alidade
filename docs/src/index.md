@@ -15,6 +15,7 @@
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"
+        interaction-prompt="none"
         tone-mapping="agx"
         render-scale="1"
         exposure="0.45"
@@ -31,6 +32,7 @@
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"
+        interaction-prompt="none"
         tone-mapping="agx"
         render-scale="1"
         exposure="0.45"

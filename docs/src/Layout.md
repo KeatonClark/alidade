@@ -9,9 +9,9 @@
         src="../alidade-hw/3d/alidade.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
+        interaction-prompt="none"
         environment-image="neutral"
         tone-mapping="agx"
-        render-scale="1"
         exposure="0.45"
         shadow-intensity="0.3"
         shadow-softness="1"

@@ -104,7 +104,7 @@ $(STATS): $(KICAD_PCB)
 ########
 # STEP #
 ########
-STEP_FLAGS ?= --grid-origin --include-tracks --include-pads --include-silkscreen --include-soldermask
+STEP_FLAGS ?= --grid-origin --include-tracks --include-pads --include-silkscreen
 $(STEP): $(KICAD_PCB)
 	@mkdir -p $(dir $@)
 	@echo "Exporting PCB 3D Model"
