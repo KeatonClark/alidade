@@ -37,7 +37,15 @@
                 cp -r site/* $out/share/alidade/html
               '';
               env = {
-                ALIDADE = "${pkgs.symlinkJoin { name = "alidade"; paths = [ hw models ];}}/share/alidade";
+                ALIDADE = "${
+                  pkgs.symlinkJoin {
+                    name = "alidade";
+                    paths = [
+                      hw
+                      models
+                    ];
+                  }
+                }/share/alidade";
                 KICANVAS = "${kicanvas}";
               };
             }
