@@ -11,7 +11,7 @@
 
 <fullscreen-container>
     <model-viewer
-        src="./alidade-hw/3d/alidade_left.glb"
+        src="./alidade/3d/alidade_left.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"
@@ -28,7 +28,7 @@
 ### Right
 <fullscreen-container>
     <model-viewer
-        src="./alidade-hw/3d/alidade_right.glb"
+        src="./alidade/3d/alidade_right.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"

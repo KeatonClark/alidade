@@ -6,7 +6,7 @@
 ### Populated
 <fullscreen-container>
     <model-viewer
-        src="../alidade-hw/3d/alidade.glb"
+        src="../alidade/3d/alidade.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
         interaction-prompt="none"
@@ -22,10 +22,10 @@
 ## Layout
 <fullscreen-container>
     <kicanvas-embed controls="full" theme="gruvbox" controlslist="nodownload">
-        <kicanvas-source src="../alidade-hw/pcb/alidade.kicad_pcb"></kicanvas-source>
+        <kicanvas-source src="../alidade/pcb/alidade.kicad_pcb"></kicanvas-source>
     </kicanvas-embed>
 </fullscreen-container>
 ## PCB Statistics
-<pcb-stats data-src="../alidade-hw/pcb/stats.json"></drc-table>
+<pcb-stats data-src="../alidade/pcb/stats.json"></drc-table>
 ## DRC
-<drc-table data-src="../alidade-hw/pcb/drc.json"></drc-table>
+<drc-table data-src="../alidade/pcb/drc.json"></drc-table>

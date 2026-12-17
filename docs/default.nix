@@ -18,6 +18,7 @@
               stdenvNoCC,
               mkdocs-fetch-files-plugin,
               hw,
+              models,
               kicanvas,
             }:
             stdenvNoCC.mkDerivation {
@@ -36,13 +37,13 @@
                 cp -r site/* $out/share/alidade/html
               '';
               env = {
-                ALIDADE_HW = "${hw}/share/alidade";
+                ALIDADE = "${pkgs.symlinkJoin { name = "alidade"; paths = [ hw models ];}}/share/alidade";
                 KICANVAS = "${kicanvas}";
               };
             }
           )
           {
-            inherit (self'.packages) hw;
+            inherit (self'.packages) hw models;
             inherit kicanvas mkdocs-fetch-files-plugin;
           };
     };

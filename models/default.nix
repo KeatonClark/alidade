@@ -31,6 +31,7 @@
           '';
           makeFlags = ''
             ALIDADE_HW_OUTPUTS=${self'.packages.hw}
+            PREFIX=$$out
           '';
         }
       ) { };

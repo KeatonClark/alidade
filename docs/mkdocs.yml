@@ -8,8 +8,8 @@ repo_url: https://github.com/KeatonClark/Alidade
 plugins:
   - fetch-files:
       paths: 
-        - source: !ENV ALIDADE_HW
-          destination: alidade-hw
+        - source: !ENV ALIDADE
+          destination: alidade
         - source: !ENV KICANVAS
           destination: kicanvas
   - search
