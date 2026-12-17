@@ -1,26 +1,36 @@
 {
   description = "Alidade";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-    utils.url = "github:numtide/flake-utils";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, utils, ... }: utils.lib.eachDefaultSystem (system:
-  let
-    pkgs = import nixpkgs {
-      inherit system;
-      overlays = [
-        (self: super: {
-          mkdocs-fetch-files-plugin = super.callPackage ./nix/mkdocs-fetch-files { };
-          kicanvas = super.callPackage ./nix/kicanvas.nix { };
-        })
+  outputs =
+    {
+      flake-parts,
+      nixpkgs,
+      treefmt-nix,
+      ...
+    }@inputs:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [
+        treefmt-nix.flakeModule
+        ./hw
+        ./docs
+        ./models
       ];
+      systems = [ "x86_64-linux" ];
+      perSystem = { pkgs, system, ... }: {
+        treefmt = {
+          programs.nixfmt.enable = true;
+        };
+      };
     };
-  in {
-    packages.pkgs = pkgs;
-    packages.t = pkgs.callPackage ./nix/kicanvas.nix { };
-    packages.hw = pkgs.callPackage ./hw { };
-    packages.docs = pkgs.callPackage ./docs { alidade-hw = self.packages.${system}.hw; };
-    packages.parse-kicad-results = pkgs.callPackage ./nix/parse-kicad-results { };
-  });
 }

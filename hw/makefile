@@ -1,12 +1,8 @@
 .PHONY: clean all install 
 
-PROJECT ?= $(basename $(firstword $(wildcard *.kicad_pro)))
+PROJECT ?= alidade
 PROJECT_ROOT ?= $(CURDIR)
-BUILD_SCRIPTS ?= $(PROJECT_ROOT)/scripts
 BUILD_DIR ?= $(PROJECT_ROOT)/build
-ifeq ($(PROJECT),)
-	$(error No .kicad_pro file found. Set PROJECT=<name> explicitly)
-endif
 
 KICAD_SCH ?= $(wildcard $(PROJECT_ROOT)/*.kicad_sch)
 KICAD_PCB ?= $(PROJECT_ROOT)/$(PROJECT).kicad_pcb
@@ -22,13 +18,6 @@ ERC                 := $(BUILD_DIR)/sch/erc.json
 SCH_PDF             := $(BUILD_DIR)/sch/schematic.pdf
 BOM                 := $(BUILD_DIR)/sch/bom.csv
 STEP                := $(BUILD_DIR)/3d/alidade.step
-CUTTER_LEFT         := $(BUILD_DIR)/3d/cutter_left.dxf
-CUTTER_RIGHT        := $(BUILD_DIR)/3d/cutter_right.dxf
-STEP_LEFT           := $(BUILD_DIR)/3d/alidade_left.step
-STEP_RIGHT          := $(BUILD_DIR)/3d/alidade_right.step
-GLB                 := $(BUILD_DIR)/3d/alidade.glb
-GLB_LEFT            := $(BUILD_DIR)/3d/alidade_left.glb
-GLB_RIGHT           := $(BUILD_DIR)/3d/alidade_right.glb
 
 OUTPUTS_SCH := \
 	$(ERC) \
@@ -41,13 +30,6 @@ OUTPUTS_PCB := \
 
 OUTPUTS_3D := \
 	$(STEP) \
-	$(CUTTER_RIGHT) \
-	$(CUTTER_LEFT) \
-	$(STEP_LEFT) \
-	$(STEP_RIGHT) \
-	$(GLB) \
-	$(GLB_LEFT) \
-	$(GLB_RIGHT) \
 
 OUTPUTS := \
 	   $(OUTPUTS_SCH) \
@@ -104,46 +86,11 @@ $(STATS): $(KICAD_PCB)
 ########
 # STEP #
 ########
-STEP_FLAGS ?= --grid-origin --include-tracks --include-pads --include-silkscreen --include-soldermask
+STEP_FLAGS ?= --grid-origin --include-tracks --include-pads --include-silkscreen
 $(STEP): $(KICAD_PCB)
 	@mkdir -p $(dir $@)
 	@echo "Exporting PCB 3D Model"
 	@kicad-cli pcb export step -o $@ $(STEP_FLAGS) $<
-
-###########
-# CUTTERS #
-###########
-CUTTER_FLAGS ?= 
-CUTTER_SCRIPT = $(BUILD_SCRIPTS)/cookicad_cutter.py
-CUTTER_LEFT_LAYER ?= "Eco1.User"
-CUTTER_RIGHT_LAYER ?= "Eco2.User"
-$(CUTTER_LEFT): $(KICAD_PCB) $(CUTTER_SCRIPT)
-	@mkdir -p $(dir $@)
-	@echo "Extracting Left Outline from $(CUTTER_LEFT_LAYER)"
-	@python3 $(CUTTER_SCRIPT) gen $< -l $(CUTTER_LEFT_LAYER) $@
-
-$(CUTTER_RIGHT): $(KICAD_PCB) $(CUTTER_SCRIPT)
-	@mkdir -p $(dir $@)
-	@echo "Extracting Right Outline from $(CUTTER_RIGHT_LAYER)"
-	@python3 $(CUTTER_SCRIPT) gen $< -l $(CUTTER_RIGHT_LAYER) $@
-
-$(STEP_LEFT): $(STEP) $(CUTTER_LEFT) $(CUTTER_SCRIPT)
-	@mkdir -p $(dir $@)
-	@echo "Cutting Left Model"
-	@QT_QPA_PLATFORM=offscreen freecad $(CUTTER_SCRIPT) --pass cut --pass $(STEP) --pass $(CUTTER_LEFT) --pass $@ 2>&1 > /dev/null
-
-$(STEP_RIGHT): $(STEP) $(CUTTER_LEFT) $(CUTTER_RIGHT) $(CUTTER_SCRIPT)
-	@mkdir -p $(dir $@)
-	@echo "Cutting Right Model"
-	@QT_QPA_PLATFORM=offscreen freecad $(CUTTER_SCRIPT) --pass cut --pass $(STEP) --pass $(CUTTER_RIGHT) --pass $@ 2>&1 > /dev/null
-
-#######
-# GLB #
-#######
-%.glb: %.step $(CUTTER_SCRIPT)
-	@mkdir -p $(dir $@)
-	@echo "Converting $< to $@"
-	@QT_QPA_PLATFORM=offscreen freecad $(CUTTER_SCRIPT) --pass glb --pass $< --pass $@ 2>&1 > /dev/null
 
 ###########
 # Install #

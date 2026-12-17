@@ -1,0 +1,543 @@
+From 76e35904f5920b5835e2ac90aca98ecb2658e3bb Mon Sep 17 00:00:00 2001
+From: Keaton Clark <root@keatonclark.dev>
+Date: Wed, 16 Dec 2026 03:05:23 +0000
+Subject: [PATCH] Gruvbox theme
+
+---
+ src/kc-ui/element.ts                     |   2 +-
+ src/kc-ui/kc-ui.css                      | 252 +++++++++++------------
+ src/kicanvas/elements/kicanvas-shell.css |   6 +-
+ src/kicanvas/themes/gruvbox.ts           | 137 ++++++++++++
+ src/kicanvas/themes/index.ts             |   5 +-
+ 5 files changed, 260 insertions(+), 142 deletions(-)
+ create mode 100644 src/kicanvas/themes/gruvbox.ts
+
+diff --git a/src/kc-ui/element.ts b/src/kc-ui/element.ts
+index 0fb60ef..e03ed82 100644
+--- a/src/kc-ui/element.ts
++++ b/src/kc-ui/element.ts
+@@ -23,7 +23,7 @@ const common_styles = css`
+ 
+     :host {
+         scrollbar-width: thin;
+-        scrollbar-color: #ae81ff #282634;
++        scrollbar-color: #a89984 #282828;
+     }
+ 
+     ::-webkit-scrollbar {
+diff --git a/src/kc-ui/kc-ui.css b/src/kc-ui/kc-ui.css
+index 69d9fb0..b741cd9 100644
+--- a/src/kc-ui/kc-ui.css
++++ b/src/kc-ui/kc-ui.css
+@@ -8,107 +8,107 @@
+     --transition-time-short: 200ms;
+     --transition-time-medium: 500ms;
+ 
+-    --bg: #131218;
+-    --fg: #f8f8f0;
+-
+-    --tooltip-bg: #8864cb;
+-    --tooltip-fg: #f8f8f0;
+-    --tooltip-border: 1px solid #131218;
+-
+-    --scrollbar-bg: #131218;
+-    --scrollbar-fg: #ae81ff66;
+-    --scrollbar-active-fg: #ae81ff;
+-    --scrollbar-hover-bg: #ae81ffbb;
+-
+-    --activity-bar-bg: #282634;
+-    --activity-bar-fg: #f8f8f0;
+-    --activity-bar-active-bg: #131218;
+-    --activity-bar-active-fg: #f8f8f0;
+-
+-    --resizer-bg: #ae81ff;
+-    --resizer-active-bg: #ae81ffbb;
+-
+-    --panel-bg: #131218;
+-    --panel-fg: #f8f8f0;
+-    --panel-border: 2px solid #282634;
+-    --panel-title-bg: #8077a8;
+-    --panel-title-fg: #f8f8f0;
+-    --panel-title-border: 1px solid #634e89;
++    --bg: #1d2021;
++    --fg: #ebdbb2;
++
++    --tooltip-bg: #504945;
++    --tooltip-fg: #ebdbb2;
++    --tooltip-border: 1px solid #3c3836;
++
++    --scrollbar-bg: #1d2021;
++    --scrollbar-fg: #665c5466;
++    --scrollbar-active-fg: #a89984;
++    --scrollbar-hover-bg: #a89984bb;
++
++    --activity-bar-bg: #3c3836;
++    --activity-bar-fg: #ebdbb2;
++    --activity-bar-active-bg: #1d2021;
++    --activity-bar-active-fg: #ebdbb2;
++
++    --resizer-bg: #665c54;
++    --resizer-active-bg: #a89984;
++
++    --panel-bg: #1d2021;
++    --panel-fg: #ebdbb2;
++    --panel-border: 2px solid #3c3836;
++    --panel-title-bg: #504945;
++    --panel-title-fg: #ebdbb2;
++    --panel-title-border: 1px solid #665c54;
+     --panel-title-button-bg: transparent;
+-    --panel-title-button-fg: #dcc8ff;
+-    --panel-title-button-hover-bg: #ae81ff;
++    --panel-title-button-fg: #d5c4a1;
++    --panel-title-button-hover-bg: #665c54;
+     --panel-title-button-hover-fg: inherit;
+     --panel-title-button-disabled-bg: inherit;
+-    --panel-title-button-disabled-fg: #888;
+-    --panel-subtitle-bg: #634e89;
++    --panel-title-button-disabled-fg: #7c6f64;
++    --panel-subtitle-bg: #3c3836;
+     --panel-subtitle-fg: var(--panel-fg);
+ 
+-    --dropdown-bg: #464258;
+-    --dropdown-fg: #f8f8f0;
+-
+-    --button-bg: #81eeff;
+-    --button-fg: #131218;
+-    --button-hover-bg: #a3f3ff;
+-    --button-hover-fg: #131218;
+-    --button-focus-outline: 1px solid #ae81ff;
+-    --button-selected-bg: #ae81ff;
+-    --button-selected-fg: #131218;
+-    --button-disabled-bg: #131218;
+-    --button-disabled-fg: #888;
+-    --button-success-bg: #64cb96;
+-    --button-success-fg: #131218;
+-    --button-success-hover-bg: #81ffbe;
+-    --button-success-hover-fg: #131218;
+-    --button-danger-bg: #cb6488;
+-    --button-danger-fg: #131218;
+-    --button-danger-hover-bg: #ff81ad;
+-    --button-danger-hover-fg: #131218;
+-    --button-outline-bg: #282634;
+-    --button-outline-fg: #f8f8f0;
+-    --button-outline-hover-bg: #282634;
+-    --button-outline-hover-fg: #81eeff;
+-    --button-outline-disabled-bg: #131218;
+-    --button-outline-disabled-fg: #888;
+-    --button-toolbar-bg: #282634;
+-    --button-toolbar-fg: #f8f8f0;
+-    --button-toolbar-hover-bg: #282634;
+-    --button-toolbar-hover-fg: #81eeff;
+-    --button-toolbar-disabled-bg: #131218;
+-    --button-toolbar-disabled-fg: #888;
++    --dropdown-bg: #3c3836;
++    --dropdown-fg: #ebdbb2;
++
++    --button-bg: #8ec07c;
++    --button-fg: #1d2021;
++    --button-hover-bg: #b8bb26;
++    --button-hover-fg: #1d2021;
++    --button-focus-outline: 1px solid #fabd2f;
++    --button-selected-bg: #d79921;
++    --button-selected-fg: #1d2021;
++    --button-disabled-bg: #282828;
++    --button-disabled-fg: #7c6f64;
++    --button-success-bg: #98971a;
++    --button-success-fg: #1d2021;
++    --button-success-hover-bg: #b8bb26;
++    --button-success-hover-fg: #1d2021;
++    --button-danger-bg: #cc241d;
++    --button-danger-fg: #fbf1c7;
++    --button-danger-hover-bg: #fb4934;
++    --button-danger-hover-fg: #fbf1c7;
++    --button-outline-bg: #282828;
++    --button-outline-fg: #ebdbb2;
++    --button-outline-hover-bg: #3c3836;
++    --button-outline-hover-fg: #fabd2f;
++    --button-outline-disabled-bg: #282828;
++    --button-outline-disabled-fg: #7c6f64;
++    --button-toolbar-bg: #282828;
++    --button-toolbar-fg: #ebdbb2;
++    --button-toolbar-hover-bg: #3c3836;
++    --button-toolbar-hover-fg: #fabd2f;
++    --button-toolbar-disabled-bg: #282828;
++    --button-toolbar-disabled-fg: #7c6f64;
+     --button-menu-bg: transparent;
+-    --button-menu-fg: #f8f8f0;
++    --button-menu-fg: #ebdbb2;
+     --button-menu-hover-bg: transparent;
+-    --button-menu-hover-fg: #81eeff;
++    --button-menu-hover-fg: #fabd2f;
+     --button-menu-disabled-bg: transparent;
+-    --button-menu-disabled-fg: #888;
+-
+-    --input-bg: #131218;
+-    --input-fg: #f8f8f0;
+-    --input-border: 1px solid #8077a8;
+-    --input-accent: #ae81ff;
+-    --input-hover-shadow: 1px 1px 10px 5px rgba(0, 0, 0, 0.2);
+-    --input-focus-outline: 1px solid #ae81ff;
+-    --input-placeholder: #8077a8;
+-    --input-disabled-bg: #131218;
+-    --input-disabled-fg: #888;
+-
+-    --input-range-bg: #8077a8;
+-    --input-range-fg: #f8f8f0;
+-    --input-range-hover-bg: #ae81ff;
+-    --input-range-disabled-bg: #131218;
+-    --input-range-hover-shadow: 1px 1px 10px 5px rgba(0, 0, 0, 0.2);
+-    --input-range-handle-shadow: 1px 1px 5px 5px rgba(180, 180, 180, 0.2);
++    --button-menu-disabled-fg: #7c6f64;
++
++    --input-bg: #282828;
++    --input-fg: #ebdbb2;
++    --input-border: 1px solid #665c54;
++    --input-accent: #d79921;
++    --input-hover-shadow: 1px 1px 10px 5px rgba(0, 0, 0, 0.25);
++    --input-focus-outline: 1px solid #fabd2f;
++    --input-placeholder: #928374;
++    --input-disabled-bg: #282828;
++    --input-disabled-fg: #7c6f64;
++
++    --input-range-bg: #665c54;
++    --input-range-fg: #ebdbb2;
++    --input-range-hover-bg: #d79921;
++    --input-range-disabled-bg: #282828;
++    --input-range-hover-shadow: 1px 1px 10px 5px rgba(0, 0, 0, 0.25);
++    --input-range-handle-shadow: 1px 1px 5px 5px rgba(0, 0, 0, 0.2);
+ 
+     --list-item-bg: var(--panel-bg);
+     --list-item-fg: var(--panel-fg);
+-    --list-item-active-bg: #634e89;
++    --list-item-active-bg: #504945;
+     --list-item-active-fg: var(--list-item-fg);
+-    --list-item-hover-bg: #64cb96;
+-    --list-item-hover-fg: var(--list-item-bg);
++    --list-item-hover-bg: #689d6a;
++    --list-item-hover-fg: #1d2021;
+     --list-item-disabled-bg: var(--list-item-bg);
+-    --list-item-disabled-fg: #888;
++    --list-item-disabled-fg: #7c6f64;
+ 
+-    --grid-outline: #433e56;
++    --grid-outline: #504945;
+ }
+ 
+ /*
+@@ -116,59 +116,39 @@
+ */
+ :host {
+     --gradient-purple-green-light: linear-gradient(
+-            190deg,
+-            hsl(261deg 27% 42%) 0%,
+-            hsl(243deg 27% 42%) 17%,
+-            hsl(224deg 27% 42%) 33%,
+-            hsl(205deg 27% 42%) 50%,
+-            hsl(187deg 27% 42%) 67%,
+-            hsl(168deg 27% 42%) 83%,
+-            hsl(149deg 27% 42%) 100%
++            180deg,
++            #504945 0%,
++            #3c3836 100%
+         )
+         0 0 fixed;
+     --gradient-purple-blue-medium: linear-gradient(
+-            190deg,
+-            hsl(261deg 28% 30%) 0%,
+-            hsl(248deg 30% 31%) 17%,
+-            hsl(235deg 32% 32%) 33%,
+-            hsl(222deg 34% 33%) 50%,
+-            hsl(209deg 35% 34%) 67%,
+-            hsl(197deg 37% 35%) 83%,
+-            hsl(183deg 38% 36%) 100%
++            180deg,
++            #3c3836 0%,
++            #32302f 100%
+         )
+         0 0 fixed;
+-    --gradient-purple-blue-dark: linear-gradient(10deg, #111928, #1d162a) 0 0
++    --gradient-purple-blue-dark: linear-gradient(180deg, #1d2021, #282828) 0 0
+         fixed;
+     --gradient-cyan-blue-light: linear-gradient(
+-            190deg,
+-            hsl(183deg 63% 33%) 0%,
+-            hsl(189deg 69% 30%) 17%,
+-            hsl(194deg 74% 27%) 33%,
+-            hsl(199deg 79% 24%) 50%,
+-            hsl(203deg 85% 21%) 67%,
+-            hsl(209deg 89% 18%) 83%,
+-            hsl(214deg 95% 15%) 100%
++            180deg,
++            #665c54 0%,
++            #504945 100%
+         )
+         0 0 fixed;
+     --gradient-purple-green-highlight: linear-gradient(
+-            190deg,
+-            hsl(261deg 27% 53%) 0%,
+-            hsl(243deg 27% 52%) 17%,
+-            hsl(224deg 27% 52%) 33%,
+-            hsl(205deg 27% 51%) 50%,
+-            hsl(186deg 27% 51%) 67%,
+-            hsl(168deg 27% 50%) 83%,
+-            hsl(149deg 27% 50%) 100%
++            180deg,
++            #665c54 0%,
++            #504945 100%
+         )
+         0 0 fixed;
+-    --gradient-purple-red: linear-gradient(90deg, #8864cb, #cb6488) 0 0 fixed;
+-    --gradient-purple-red-highlight: linear-gradient(90deg, #b187ff, #ff80ac) 0
++    --gradient-purple-red: linear-gradient(90deg, #d79921, #d65d0e) 0 0 fixed;
++    --gradient-purple-red-highlight: linear-gradient(90deg, #fabd2f, #fe8019) 0
+         0 fixed;
+ 
+     --scrollbar-bg: var(--gradient-purple-blue-dark);
+-    --scrollbar-fg: var(--gradient-purple-green-light);
+-    --scrollbar-hover-fg: var(--scrollbar-fg);
+-    --scrollbar-active-fg: var(--scrollbar-fg);
++    --scrollbar-fg: #665c54;
++    --scrollbar-hover-fg: #928374;
++    --scrollbar-active-fg: #a89984;
+ 
+     --activity-bar-bg: var(--gradient-purple-green-light);
+ 
+@@ -180,30 +160,30 @@
+     --panel-subtitle-bg: var(--gradient-purple-blue-medium);
+ 
+     --button-toolbar-bg: var(--gradient-purple-blue-dark);
+-    --button-toolbar-hover-bg: var(--gradient-purple-green-light);
+-    --button-toolbar-hover-fg: #f8f8f0;
++    --button-toolbar-hover-bg: #504945;
++    --button-toolbar-hover-fg: #fabd2f;
+     --button-toolbar-disabled-bg: var(--gradient-purple-blue-dark);
+ 
+     --button-toolbar-alt-bg: var(--gradient-purple-green-light);
+     --button-toolbar-alt-hover-bg: var(--gradient-purple-green-highlight);
+-    --button-toolbar-alt-hover-fg: #f8f8f0;
++    --button-toolbar-alt-hover-fg: #fabd2f;
+     --button-toolbar-alt-disabled-bg: var(--gradient-purple-blue-dark);
+ 
+     --dropdown-bg: var(--gradient-purple-green-light);
+-    --dropdown-fg: #f8f8f0;
++    --dropdown-fg: #ebdbb2;
+     --dropdown-hover-bg: var(--gradient-purple-green-highlight);
+-    --dropdown-hover-fg: #f8f8f0;
+-    --dropdown-active-bg: var(--gradient-purple-blue-dark);
+-    --dropdown-active-fg: #f8f8f0;
++    --dropdown-hover-fg: #fbf1c7;
++    --dropdown-active-bg: #3c3836;
++    --dropdown-active-fg: #ebdbb2;
+ 
+-    --input-range-bg: var(--gradient-purple-green-light);
++    --input-range-bg: #665c54;
+ 
+-    --list-item-hover-bg: var(--gradient-purple-green-highlight);
+-    --list-item-active-bg: var(--gradient-cyan-blue-light);
++    --list-item-hover-bg: #689d6a;
++    --list-item-active-bg: #504945;
+ 
+     --focus-overlay-bg: var(--gradient-purple-green-light);
+     --focus-overlay-opacity: 0.5;
+-    --focus-overlay-fg: #f8f8f0;
++    --focus-overlay-fg: #ebdbb2;
+ }
+ 
+ /*
+diff --git a/src/kicanvas/elements/kicanvas-shell.css b/src/kicanvas/elements/kicanvas-shell.css
+index 0e3089e..a90252d 100644
+--- a/src/kicanvas/elements/kicanvas-shell.css
++++ b/src/kicanvas/elements/kicanvas-shell.css
+@@ -66,11 +66,11 @@ section.overlay strong {
+ }
+ 
+ section.overlay a {
+-    color: #81eeff;
++    color: #8ec07c;
+ }
+ 
+ section.overlay a:hover {
+-    color: #a3f3ff;
++    color: #b8bb26;
+ }
+ 
+ section.overlay input {
+@@ -85,7 +85,7 @@ section.overlay input::placeholder {
+ }
+ 
+ section.overlay .link_button {
+-    color: #81eeff;
++    color: #8ec07c;
+     background: transparent;
+     font-size: 1em;
+     font-weight: normal;
+diff --git a/src/kicanvas/themes/gruvbox.ts b/src/kicanvas/themes/gruvbox.ts
+new file mode 100644
+index 0000000..9b76b4e
+--- /dev/null
++++ b/src/kicanvas/themes/gruvbox.ts
+@@ -0,0 +1,137 @@
++/*
++    Copyright (c) 2023 Alethea Katherine Flowers.
++    Published under the standard MIT License.
++    Full text available at: https://opensource.org/licenses/MIT
++*/
++
++import { Color } from "../../base/color";
++import type { Theme } from "../../kicad/theme";
++
++const theme: Theme = {
++    name: "gruvbox",
++    friendly_name: "Gruvbox Dark",
++    board: {
++        anchor: Color.from_css("rgb(254, 128, 25)"),
++        aux_items: Color.from_css("rgb(250, 189, 47)"),
++        b_adhes: Color.from_css("rgb(121, 116, 14)"),
++        b_crtyd: Color.from_css("rgb(131, 165, 152)"),
++        b_fab: Color.from_css("rgb(146, 131, 116)"),
++        b_mask: Color.from_css("rgba(69, 133, 136, 0.400)"),
++        b_paste: Color.from_css("rgba(104, 157, 106, 0.600)"),
++        b_silks: Color.from_css("rgb(168, 153, 132)"),
++        background: Color.from_css("rgb(29, 32, 33)"),
++        cmts_user: Color.from_css("rgb(146, 131, 116)"),
++        copper: {
++            b: Color.from_css("rgb(69, 133, 136)"),
++            f: Color.from_css("rgb(204, 36, 29)"),
++            in1: Color.from_css("rgb(184, 187, 38)"),
++            in10: Color.from_css("rgb(254, 128, 25)"),
++            in11: Color.from_css("rgb(131, 165, 152)"),
++            in12: Color.from_css("rgb(211, 134, 155)"),
++            in13: Color.from_css("rgb(142, 192, 124)"),
++            in14: Color.from_css("rgb(250, 189, 47)"),
++            in15: Color.from_css("rgb(251, 73, 52)"),
++            in16: Color.from_css("rgb(235, 219, 178)"),
++            in17: Color.from_css("rgb(214, 93, 14)"),
++            in18: Color.from_css("rgb(104, 157, 106)"),
++            in19: Color.from_css("rgb(177, 98, 134)"),
++            in2: Color.from_css("rgb(152, 151, 26)"),
++            in20: Color.from_css("rgb(146, 131, 116)"),
++            in21: Color.from_css("rgb(69, 133, 136)"),
++            in22: Color.from_css("rgb(204, 36, 29)"),
++            in23: Color.from_css("rgb(215, 153, 33)"),
++            in24: Color.from_css("rgb(254, 128, 25)"),
++            in25: Color.from_css("rgb(131, 165, 152)"),
++            in26: Color.from_css("rgb(211, 134, 155)"),
++            in27: Color.from_css("rgb(142, 192, 124)"),
++            in28: Color.from_css("rgb(250, 189, 47)"),
++            in29: Color.from_css("rgb(251, 73, 52)"),
++            in3: Color.from_css("rgb(104, 157, 106)"),
++            in30: Color.from_css("rgb(235, 219, 178)"),
++            in4: Color.from_css("rgb(211, 134, 155)"),
++            in5: Color.from_css("rgb(131, 165, 152)"),
++            in6: Color.from_css("rgb(250, 189, 47)"),
++            in7: Color.from_css("rgb(214, 93, 14)"),
++            in8: Color.from_css("rgb(142, 192, 124)"),
++            in9: Color.from_css("rgb(177, 98, 134)"),
++        },
++        cursor: Color.from_css("rgb(251, 241, 199)"),
++        drc_error: Color.from_css("rgba(251, 73, 52, 0.800)"),
++        drc_exclusion: Color.from_css("rgba(235, 219, 178, 0.800)"),
++        drc_warning: Color.from_css("rgba(250, 189, 47, 0.800)"),
++        dwgs_user: Color.from_css("rgb(168, 153, 132)"),
++        eco1_user: Color.from_css("rgb(142, 192, 124)"),
++        eco2_user: Color.from_css("rgb(250, 189, 47)"),
++        edge_cuts: Color.from_css("rgb(235, 219, 178)"),
++        f_adhes: Color.from_css("rgb(175, 58, 3)"),
++        f_crtyd: Color.from_css("rgb(211, 134, 155)"),
++        f_fab: Color.from_css("rgb(146, 131, 116)"),
++        f_mask: Color.from_css("rgba(177, 98, 134, 0.400)"),
++        f_paste: Color.from_css("rgba(214, 93, 14, 0.500)"),
++        f_silks: Color.from_css("rgb(235, 219, 178)"),
++        footprint_text_invisible: Color.from_css("rgb(102, 92, 84)"),
++        grid: Color.from_css("rgb(80, 73, 69)"),
++        grid_axes: Color.from_css("rgb(146, 131, 116)"),
++        margin: Color.from_css("rgb(177, 98, 134)"),
++        no_connect: Color.from_css("rgb(251, 73, 52)"),
++        pad_plated_hole: Color.from_css("rgb(215, 153, 33)"),
++        pad_through_hole: Color.from_css("rgb(250, 189, 47)"),
++        non_plated_hole: Color.from_css("rgb(142, 192, 124)"),
++        ratsnest: Color.from_css("rgba(184, 187, 38, 0.500)"),
++        user_1: Color.from_css("rgb(146, 131, 116)"),
++        user_2: Color.from_css("rgb(131, 165, 152)"),
++        user_3: Color.from_css("rgb(142, 192, 124)"),
++        user_4: Color.from_css("rgb(250, 189, 47)"),
++        user_5: Color.from_css("rgb(211, 134, 155)"),
++        user_6: Color.from_css("rgb(69, 133, 136)"),
++        user_7: Color.from_css("rgb(184, 187, 38)"),
++        user_8: Color.from_css("rgb(254, 128, 25)"),
++        user_9: Color.from_css("rgb(251, 73, 52)"),
++        via_blind_buried: Color.from_css("rgb(215, 153, 33)"),
++        via_hole: Color.from_css("rgb(60, 56, 54)"),
++        via_micro: Color.from_css("rgb(254, 128, 25)"),
++        via_through: Color.from_css("rgb(235, 219, 178)"),
++        worksheet: Color.from_css("rgb(146, 131, 116)"),
++    },
++    schematic: {
++        anchor: Color.from_css("rgb(254, 128, 25)"),
++        aux_items: Color.from_css("rgb(250, 189, 47)"),
++        background: Color.from_css("rgb(29, 32, 33)"),
++        brightened: Color.from_css("rgb(251, 241, 199)"),
++        bus: Color.from_css("rgb(131, 165, 152)"),
++        bus_junction: Color.from_css("rgb(131, 165, 152)"),
++        component_body: Color.from_css("rgb(60, 56, 54)"),
++        component_outline: Color.from_css("rgb(235, 219, 178)"),
++        cursor: Color.from_css("rgb(251, 241, 199)"),
++        erc_error: Color.from_css("rgba(251, 73, 52, 0.800)"),
++        erc_warning: Color.from_css("rgba(250, 189, 47, 0.800)"),
++        fields: Color.from_css("rgb(211, 134, 155)"),
++        grid: Color.from_css("rgb(80, 73, 69)"),
++        grid_axes: Color.from_css("rgb(146, 131, 116)"),
++        hidden: Color.from_css("rgb(102, 92, 84)"),
++        junction: Color.from_css("rgb(184, 187, 38)"),
++        label_global: Color.from_css("rgb(250, 189, 47)"),
++        label_hier: Color.from_css("rgb(142, 192, 124)"),
++        label_local: Color.from_css("rgb(235, 219, 178)"),
++        netclass_flag: Color.from_css("rgb(168, 153, 132)"),
++        no_connect: Color.from_css("rgb(251, 73, 52)"),
++        note: Color.from_css("rgb(168, 153, 132)"),
++        pin: Color.from_css("rgb(235, 219, 178)"),
++        pin_name: Color.from_css("rgb(142, 192, 124)"),
++        pin_number: Color.from_css("rgb(254, 128, 25)"),
++        reference: Color.from_css("rgb(131, 165, 152)"),
++        rule_area: Color.from_css("rgb(251, 73, 52)"),
++        shadow: Color.from_css("rgba(146, 131, 116, 0.600)"),
++        sheet: Color.from_css("rgb(184, 187, 38)"),
++        sheet_background: Color.from_css("rgb(40, 40, 40)"),
++        sheet_fields: Color.from_css("rgb(211, 134, 155)"),
++        sheet_filename: Color.from_css("rgb(250, 189, 47)"),
++        sheet_label: Color.from_css("rgb(142, 192, 124)"),
++        sheet_name: Color.from_css("rgb(131, 165, 152)"),
++        value: Color.from_css("rgb(131, 165, 152)"),
++        wire: Color.from_css("rgb(184, 187, 38)"),
++        worksheet: Color.from_css("rgb(146, 131, 116)"),
++    },
++};
++
++export default theme;
+diff --git a/src/kicanvas/themes/index.ts b/src/kicanvas/themes/index.ts
+index 7e121c5..8286cd9 100644
+--- a/src/kicanvas/themes/index.ts
++++ b/src/kicanvas/themes/index.ts
+@@ -7,8 +7,9 @@
+ import { type Theme } from "../../kicad";
+ import witch_hazel from "./witch-hazel";
+ import kicad_default from "./kicad-default";
++import gruvbox from "./gruvbox";
+ 
+-const themes = [witch_hazel, kicad_default];
++const themes = [gruvbox, witch_hazel, kicad_default];
+ const themes_by_name = new Map(
+     themes.map((v) => {
+         return [v.name, v];
+@@ -16,7 +17,7 @@ const themes_by_name = new Map(
+ );
+ 
+ export default {
+-    default: witch_hazel,
++    default: gruvbox,
+ 
+     by_name(name: string): Theme {
+         return themes_by_name.get(name) ?? this.default;
+-- 
+2.49.0
+

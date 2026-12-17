@@ -11,10 +11,11 @@
 
 <fullscreen-container>
     <model-viewer
-        src="./alidade-hw/3d/alidade_left.glb"
+        src="./alidade/3d/alidade_left.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"
+        interaction-prompt="none"
         tone-mapping="agx"
         render-scale="1"
         exposure="0.45"
@@ -27,10 +28,11 @@
 ### Right
 <fullscreen-container>
     <model-viewer
-        src="./alidade-hw/3d/alidade_right.glb"
+        src="./alidade/3d/alidade_right.glb"
         alt="Interactive 3D view of the PCB"
         camera-controls
         environment-image="neutral"
+        interaction-prompt="none"
         tone-mapping="agx"
         render-scale="1"
         exposure="0.45"

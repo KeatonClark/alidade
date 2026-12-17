@@ -13,48 +13,38 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  build-hw:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: wimpysworld/nothing-but-nix@main
       - uses: DeterminateSystems/nix-installer-action@main
       - uses: DeterminateSystems/magic-nix-cache-action@main
 
-      - name: Build hardware package
-        run: nix build .#hw -L
+      - name: Flake Check
+        run : nix flake check
 
-      - name: Parse stats
-        if: ${{ !cancelled() }}
-        run: nix run .#parse-kicad-results -- stats result/share/alidade/pcb/stats.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Build Hardware Package
+        run : tar -czf alidade-hw.tar.gz -C $(nix build .#hw -L --print-out-paths) .
 
-      - name: Parse ERC results
-        if: ${{ !cancelled() }}
-        run: nix run .#parse-kicad-results -- erc result/share/alidade/sch/erc.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Hardware Stats
+        run : cat $(nix build .#checks.x86_64-linux.hw --print-out-paths) >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Parse DRC results
-        if: ${{ !cancelled() }}
-        run: nix run .#parse-kicad-results -- drc result/share/alidade/pcb/drc.json >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Package outputs
-        run: tar -czf alidade-hw-pkg.tar.gz -C result .
+      - name: Build Models Package
+        run : tar -czf alidade-models.tar.gz -C $(nix build .#models -L --print-out-paths) .
 
       - uses: actions/upload-artifact@v4
         with:
-          name: alidade-hw-pkg
-          path: alidade-hw-pkg.tar.gz
+          name: alidade-hw
+          path: alidade-hw.tar.gz
           retention-days: 7
 
-  build-docs:
-    needs: build-hw
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: wimpysworld/nothing-but-nix@main
-      - uses: DeterminateSystems/nix-installer-action@main
-      - uses: DeterminateSystems/magic-nix-cache-action@main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alidade-models
+          path: alidade-models.tar.gz
+          retention-days: 7
 
       - name: Build docs
         run: nix build .#docs -L
@@ -66,7 +56,7 @@ jobs:
 
   deploy-docs:
     if: github.ref == 'refs/heads/main'
-    needs: build-docs
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 from click import argument, option, group, Path
 from sexpdata import loads, Symbol
 import ezdxf

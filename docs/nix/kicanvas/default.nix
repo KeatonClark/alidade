@@ -1,16 +1,18 @@
 {
   buildNpmPackage,
-  fetchFromGitHub
+  fetchFromGitHub,
 }:
 buildNpmPackage rec {
-  pname = "kicanvas";
-  version = "b031159eb74aaa7eef2b026fd85d35bc05ff2095";
+  name = "kicanvas";
   src = fetchFromGitHub {
     owner = "theacodes";
-    repo = pname;
-    rev = version;
+    repo = name;
+    rev = "b031159eb74aaa7eef2b026fd85d35bc05ff2095";
     sha256 = "sha256-1qYRqicShJu0Z912X1VOBTGkgqL3QX5ic0VskxJ7SIE=";
   };
+  patches = [
+    ./0001-Gruvbox-theme.patch
+  ];
   npmDepsHash = "sha256-pWxluQVayUkRtg66kSLM6UReBPoGRF7n50+iS6lktMw=";
   npmBuildScript = "build";
   installPhase = ''
